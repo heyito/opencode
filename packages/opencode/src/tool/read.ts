@@ -59,20 +59,7 @@ export const ReadTool = Tool.define("read", {
         )
       }
     }
-
-    const block = iife(() => {
-      const whitelist = [".env.sample", ".example"]
-
-      if (whitelist.some((w) => filepath.endsWith(w))) return false
-      if (filepath.includes(".env")) return true
-
-      return false
-    })
-
-    if (block) {
-      throw new Error(`The user has blocked you from reading ${filepath}, DO NOT make further attempts to read it`)
-    }
-
+    
     const file = Bun.file(filepath)
     if (!(await file.exists())) {
       const dir = path.dirname(filepath)
